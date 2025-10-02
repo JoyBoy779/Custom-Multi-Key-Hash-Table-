@@ -12,7 +12,7 @@ This system is built for performance and scalability, focusing on core data stru
 
 * **Multi-Key Indexing:** Supports simultaneous rapid lookup using three distinct, independent key types: **Account Number**, **Email Address**, and **Phone Number**.
 * **Optimal Performance:** Achieves **O(1) average time complexity** for all key operations (Insert, Lookup, and Delete), crucial for large-scale banking systems.
-* **Efficient CRUD Operations:** Seamlessly handles **Create, Read, Update, and Delete** operations across all key types, maintaining data synchronization across the entire structure.
+* **Efficient CRUD Operations:** Seamlessly handles **Create, Read, Update, and Delete** operations across all key types, maintaining data synchronisation across the entire structure.
 * **Collision Resolution:** Employs **linked list chaining** within hash buckets to effectively manage collisions, ensuring stable performance even under high load.
 * **Robust Memory Management:** Utilizes C++ **`std::shared_ptr`** for robust memory handling, guaranteeing correct object lifecycle management and preventing dangling pointers.
 
@@ -53,26 +53,3 @@ The project is structured into multiple header files (`.h`) for clear separation
 | `MultiKeyHash.h` | The central class that manages and coordinates operations across the three underlying hash tables. |
 | `main.cpp` | Contains the stress testing and edge case verification suite for performance analysis. |
 
----
-
-## ⚙️ How to Compile and Run
-
-This project can be compiled using a standard C++ compiler (like g++ or Clang).
-
-1.  **Clone the repository:**
-    ```bash
-    git clone [YOUR-REPO-LINK]
-    cd multi-key-hash-table
-    ```
-
-2.  **Compile using g++:**
-    ```bash
-    g++ -std=c++17 BankRecord.h HashBase.h AccountHash.h EmailHash.h PhoneHash.h MultiKeyHash.h main.cpp -o banking_db
-    ```
-
-3.  **Execute the stress test:**
-    ```bash
-    ./banking_db
-    ```
-
-The output will display the full performance log, including insertion times, bulk query times, individual key lookup times, and the verification of CRUD and cross-key update integrity.
